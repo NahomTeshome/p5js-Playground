@@ -24,7 +24,7 @@ class Bar{
 
         textSize(16);
 
-        text(this.value,this.x + 16,this.y+25)
+        text(this.value,this.x + (this.w/2),this.y+25)
 
     }
 }
@@ -72,9 +72,11 @@ function draw(){
 
 function moveLeft(){
 
-    left_bar.w += 5
+    left_bar.w += 5;
 
-    left_bar.x -= 5
+    left_bar.x -= 5;
+
+    console.log(frameCount);
 }
 
 
@@ -113,7 +115,16 @@ async function flip(){
             right_bar.value = tails_amount;
             moveRight()
         }
-        await sleep(300);
+        await sleep(1000/value);
+    }
+
+    if (heads_amount> tails_amount) {
+        console.log("We got more heads")
+        
+    }
+    if (tails_amount> heads_amount) {
+        console.log("We got more tails")
+        
     }
 }
 
