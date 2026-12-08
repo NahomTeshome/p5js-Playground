@@ -77,10 +77,69 @@ function draw(){
 
     background("white")
 
-    stay_bar.show("blue");
+    stay_bar.show("royalblue");
 
-    switch_bar.show("red");
+    switch_bar.show("crimson");
 
     stay_label.show();
     switch_label.show();
+}
+
+
+function switch_trial(num_of_trials) {
+
+    let successes = 0;
+    const doors = [0,1,2];
+
+    for (let i = 0; i < num_of_trials; i++) {
+
+        let prize = Math.floor(Math.random()*3);
+        let player_choice = Math.floor(Math.random()*3);
+
+        let host_opens = doors.find(d => d!= prize && d!= player_choice);
+
+        let switch_option = doors.find(d => d!= host_opens && d!= player_choice);
+
+
+        if (switch_option == prize){
+            successes += 1;
+        }
+
+        
+        
+    }
+
+    console.log("By switching you got "+ successes +" out of " + num_of_trials)
+    
+}
+
+function regular_trial(num_of_trials) {
+
+    let successes = 0;
+
+    const doors = [0,1,2];
+
+    for (let i = 0; i < num_of_trials; i++) {
+
+        let prize = Math.floor(Math.random()*3);
+        let player_choice = Math.floor(Math.random()*3);
+
+        if(player_choice == prize){
+            successes += 1;
+        }
+        
+        
+    }
+    console.log("By switching you got "+ successes +" out of " + num_of_trials)
+    
+}
+
+function flip(){
+
+    let amount = document.getElementById("chosen_amount").value;
+
+    switch_trial(amount);
+
+    regular_trial(amount);
+
 }
