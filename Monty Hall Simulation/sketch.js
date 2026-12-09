@@ -26,7 +26,9 @@ class StatBar {
 
         textSize(16);
 
-        text(this.value,this.x + (this.w/2) - 3,585)
+        textAlign(CENTER,CENTER);
+
+        text(this.value,this.x + (this.w/2) ,585)
 
     }
 }
@@ -68,8 +70,8 @@ function setup(){
     stay_bar = new StatBar(170,560,100,40,0);
     switch_bar = new StatBar(500,560,100,40,0);
 
-    stay_label = new Label(10,580,"Not Switching ");
-    switch_label = new Label(660,580,"Switching");
+    stay_label = new Label(84,580,"Not Switching ");
+    switch_label = new Label(700,580,"Switching");
 
 }
 
@@ -85,8 +87,9 @@ function draw(){
     switch_label.show();
 }
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function switch_trial(num_of_trials) {
+async function switch_trial(num_of_trials) {
 
     let successes = 0;
     const doors = [0,1,2];
@@ -103,7 +106,12 @@ function switch_trial(num_of_trials) {
 
         if (switch_option == prize){
             successes += 1;
+
+            update_switch_bar(num_of_trials,successes);
+            
         }
+
+        await sleep(1000/num_of_trials);
 
         
         
@@ -113,7 +121,7 @@ function switch_trial(num_of_trials) {
     
 }
 
-function regular_trial(num_of_trials) {
+async function regular_trial(num_of_trials) {
 
     let successes = 0;
 
@@ -126,15 +134,41 @@ function regular_trial(num_of_trials) {
 
         if(player_choice == prize){
             successes += 1;
+
+            update_stay_bar(num_of_trials,successes)
         }
+
+        await sleep(1000/num_of_trials );
         
         
     }
-    console.log("By switching you got "+ successes +" out of " + num_of_trials)
+    console.log("By not switching you got "+ successes +" out of " + num_of_trials)
     
 }
 
-function flip(){
+function update_stay_bar(num_of_trials,successes){
+
+    stay_bar.h += 1.5;
+
+    stay_bar.y -= 1.5;
+
+
+    stay_bar.value = successes + " / " + num_of_trials;
+
+}
+
+function update_switch_bar(num_of_trials,successes){
+    switch_bar.h += 1.5;
+
+    switch_bar.y -= 1.5;
+
+    switch_bar.value = successes + " / " +  num_of_trials;
+
+
+}
+
+function start_trial(){
+    clearBars();
 
     let amount = document.getElementById("chosen_amount").value;
 
@@ -142,4 +176,19 @@ function flip(){
 
     regular_trial(amount);
 
+}
+
+
+
+function clearBars(params) {
+
+    stay_bar.h = 40;
+    switch_bar.h = 40;
+
+    stay_bar.y = 560;
+    switch_bar.y = 560;
+
+    stay_bar.value = 0
+    switch_bar.value =0;
+    
 }
